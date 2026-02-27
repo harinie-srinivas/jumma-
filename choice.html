@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vArogra - Choose Your Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --patient-blue: #4f46e5;
+            --patient-teal: #06b6d4;
+            --hospital-blue: #1e3a8a;
+            --hospital-green: #10b981;
+            --doctor-purple: #6366f1;
+            --doctor-indigo: #4338ca;
+            --pharmacy-amber: #f59e0b;
+            --pharmacy-orange: #d97706;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .background-blob {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.05) 0%, rgba(248, 250, 252, 0) 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: pulse 15s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .logo-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--patient-blue), var(--hospital-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .gateway-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .portal-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        /* Portal Specifics */
+        .patient-card:hover {
+            border-color: var(--patient-blue);
+        }
+
+        .patient-card .icon-box {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--patient-blue);
+        }
+
+        .patient-card:hover .icon-box {
+            background: var(--patient-blue);
+            color: white;
+        }
+
+        .hospital-card:hover {
+            border-color: var(--hospital-blue);
+        }
+
+        .hospital-card .icon-box {
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--hospital-blue);
+        }
+
+        .hospital-card:hover .icon-box {
+            background: var(--hospital-blue);
+            color: white;
+        }
+
+        .doctor-card:hover {
+            border-color: var(--doctor-purple);
+        }
+
+        .doctor-card .icon-box {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--doctor-purple);
+        }
+
+        .doctor-card:hover .icon-box {
+            background: var(--doctor-purple);
+            color: white;
+        }
+
+        .pharmacy-card:hover {
+            border-color: var(--pharmacy-amber);
+        }
+
+        .pharmacy-card .icon-box {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--pharmacy-amber);
+        }
+
+        .pharmacy-card:hover .icon-box {
+            background: var(--pharmacy-amber);
+            color: white;
+        }
+
+        .portal-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .portal-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-enter {
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .portal-card:hover .btn-enter {
+            opacity: 1;
+            gap: 0.75rem;
+        }
+
+        .patient-card .btn-enter {
+            color: var(--patient-blue);
+        }
+
+        .hospital-card .btn-enter {
+            color: var(--hospital-blue);
+        }
+
+        .doctor-card .btn-enter {
+            color: var(--doctor-purple);
+        }
+
+        .pharmacy-card .btn-enter {
+            color: var(--pharmacy-amber);
+        }
+
+        @media (max-width: 768px) {
+            .gateway-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-blob"></div>
+
+    <div class="logo-header">
+        <h1>vArogra</h1>
+        <p>Integrated Healthcare Ecosystem</p>
+    </div>
+
+    <div class="gateway-grid">
+        <!-- Patient Portal -->
+        <a href="index.html" class="portal-card patient-card">
+            <div class="icon-box">
+                <i class="fas fa-user-injured"></i>
+            </div>
+            <h2>Patient Portal</h2>
+            <p>Access records, book appointments, and manage wellness.</p>
+            <div class="btn-enter">Log In <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Hospital Portal -->
+        <a href="hospital/index.html" class="portal-card hospital-card">
+            <div class="icon-box">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <h2>Hospital Portal</h2>
+            <p>Streamline hospital management and administrative care.</p>
+            <div class="btn-enter">Log In <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Doctor Portal -->
+        <a href="doctor/index.html" class="portal-card doctor-card">
+            <div class="icon-box">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <h2>Doctor Portal</h2>
+            <p>Professional tools for diagnosis and patient consultation.</p>
+            <div class="btn-enter">Log In <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Pharmacy Portal -->
+        <a href="medicine/index.html" class="portal-card pharmacy-card">
+            <div class="icon-box">
+                <i class="fas fa-pills"></i>
+            </div>
+            <h2>Pharmacy Portal</h2>
+            <p>Manage medicine inventory and digital prescriptions.</p>
+            <div class="btn-enter">Log In <i class="fas fa-arrow-right"></i></div>
+        </a>
+    </div>
+
+    <div style="margin-top: 4rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">
+        &copy; 2026 Varogra Healthcare Solutions. Professional Network.
+    </div>
+</body>
+
+</html>

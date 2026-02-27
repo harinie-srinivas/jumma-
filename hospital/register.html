@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vArogra Hospital Portal - Register</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="portal-container">
+        <div class="register-container">
+            <header class="steps-header">
+                <div>
+                    <h1>vArogra</h1>
+                    <p>Hospital Registration Portal</p>
+                </div>
+                <div class="steps-indicator">
+                    <div class="step active" id="step-1-indicator">
+                        <div class="step-number">1</div>
+                        <span>Information</span>
+                    </div>
+                    <div class="step" id="step-2-indicator">
+                        <div class="step-number">2</div>
+                        <span>Admins</span>
+                    </div>
+                    <div class="step" id="step-3-indicator">
+                        <div class="step-number">3</div>
+                        <span>Verification</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="register-content">
+                <form id="hospital-register-form">
+                    <!-- Step 1: Hospital Information -->
+                    <div class="step-pane active" id="step-1">
+                        <h3>🏥 Hospital Information</h3>
+                        <br>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="hospital-name">Hospital Name</label>
+                                <div class="input-container">
+                                    <i class="fas fa-hospital"></i>
+                                    <input type="text" id="hospital-name" placeholder="City General Hospital" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="upload-section">
+                            <h4>📤 Upload Hospital Images</h4>
+                            <div class="upload-grid">
+                                <div class="upload-box">
+                                    <i class="fas fa-image"></i>
+                                    <span>Building Photo</span>
+                                </div>
+                                <div class="upload-box">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>License / Certificate</span>
+                                </div>
+                                <div class="upload-box">
+                                    <i class="fas fa-id-badge"></i>
+                                    <span>Hospital Logo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn-next" onclick="nextStep(2)">Next: Admin Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Admin Authentication -->
+                    <div class="step-pane" id="step-2">
+                        <h3>👨💼 Admin Authentication</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Two Admin Verification Required for
+                            activation.</p>
+
+                        <div class="admin-card">
+                            <h4><i class="fas fa-user-shield"></i> Admin 1 Details</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Admin Name" class="btn-secondary"
+                                        style="text-align: left; padding-left: 1rem; cursor: text;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Official Email" class="btn-secondary"
+                                        style="text-align: left; padding-left: 1rem; cursor: text;">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-google">
+                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                                    alt="Google">
+                                Sign Up with Google for Admin 1
+                            </button>
+                        </div>
+
+                        <div class="admin-card">
+                            <h4><i class="fas fa-user-shield"></i> Admin 2 Details</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Admin Name" class="btn-secondary"
+                                        style="text-align: left; padding-left: 1rem; cursor: text;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Official Email" class="btn-secondary"
+                                        style="text-align: left; padding-left: 1rem; cursor: text;">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-google">
+                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                                    alt="Google">
+                                Sign Up with Google for Admin 2
+                            </button>
+                        </div>
+
+                        <p style="font-size: 0.8rem; color: var(--hospital-accent-blue);"><i
+                                class="fas fa-info-circle"></i> Both admins must verify to activate hospital account.
+                        </p>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn-secondary" onclick="nextStep(1)">Back</button>
+                            <button type="button" class="btn-next" onclick="nextStep(3)">Next: Location &
+                                Verification</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Location & Verification -->
+                    <div class="step-pane" id="step-3">
+                        <h3>📍 Location & Verification</h3>
+                        <br>
+
+                        <div class="location-controls">
+                            <div>
+                                <strong>Enable Live Location</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Allow browser to detect hospital
+                                    address</p>
+                            </div>
+                            <div class="check-container">
+                                <i class="fas fa-toggle-on"
+                                    style="font-size: 1.5rem; color: var(--hospital-green);"></i>
+                            </div>
+                        </div>
+
+                        <div class="location-preview" id="map-preview">
+                            <i class="fas fa-map-marked-alt"
+                                style="font-size: 4rem; color: var(--text-muted); opacity: 0.3;"></i>
+                            <div style="position: absolute; bottom: 10px; right: 10px;">
+                                <button type="button" class="btn-secondary"
+                                    style="padding: 0.5rem 1rem; font-size: 0.75rem;">Detect Location</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-card">
+                            <h4><i class="fas fa-key"></i> Secure Credentials</h4>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Generated Hospital Unique ID</label>
+                                    <div class="id-preview" id="generated-id">HOSP-AUTO-GENERATED</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-password">Create Secure Password</label>
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="reg-password" placeholder="••••••••" required>
+                                    </div>
+                                    <div class="strength-meter">
+                                        <div class="strength-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-password">Confirm Password</label>
+                                    <div class="input-container">
+                                        <i class="fas fa-check-double"></i>
+                                        <input type="password" id="confirm-password" placeholder="••••••••" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn-secondary" onclick="nextStep(2)">Back</button>
+                            <button type="submit" class="btn-next">Register & Generate Hospital ID</button>
+                        </div>
+
+                        <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem;">
+                            Your hospital profile will be verified by vArogra Admin before activation.
+                        </p>
+                    </div>
+                </form>
+
+                <div class="switch-page"
+                    style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                    Already Registered? <a href="index.html">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="portal.js"></script>
+</body>
+
+</html>

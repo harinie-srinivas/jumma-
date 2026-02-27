@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vArogra Pharmacy Portal - Register</title>
+    <link rel="stylesheet" href="../hospital/portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --hospital-blue: #f59e0b;
+            --hospital-accent-blue: #d97706;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="portal-container">
+        <div class="register-container">
+            <header class="steps-header" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <div>
+                    <h1>vArogra</h1>
+                    <p>Pharmacy Registration</p>
+                </div>
+                <div class="steps-indicator">
+                    <div class="step active" id="step-1-indicator">
+                        <div class="step-number" style="color: #f59e0b;">1</div>
+                        <span>Store Details</span>
+                    </div>
+                    <div class="step" id="step-2-indicator">
+                        <div class="step-number" style="color: #f59e0b;">2</div>
+                        <span>Compliance</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="register-content">
+                <form id="pharmacy-register-form">
+                    <!-- Step 1: Store Details -->
+                    <div class="step-pane active" id="step-1">
+                        <h3>🏪 Pharmacy Information</h3>
+                        <br>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="pharmacy-name">Pharmacy / Store Name</label>
+                                <div class="input-container">
+                                    <i class="fas fa-store"></i>
+                                    <input type="text" id="pharmacy-name" placeholder="HealthFirst Medical Store"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="license-no">Drug License Number</label>
+                                <div class="input-container">
+                                    <i class="fas fa-file-prescription"></i>
+                                    <input type="text" id="license-no" placeholder="DL-12345/67" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gst-no">GST Number</label>
+                                <div class="input-container">
+                                    <i class="fas fa-receipt"></i>
+                                    <input type="text" id="gst-no" placeholder="27XXXXX0000X1Z5" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-card">
+                            <h4><i class="fas fa-user-check"></i> Owner Identity</h4>
+                            <button type="button" class="btn-google">
+                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                                    alt="Google">
+                                Verify Owner with Google
+                            </button>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn-next" onclick="nextStep(2)"
+                                style="background: #f59e0b;">Next: Security Setup</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Compliance & Security -->
+                    <div class="step-pane" id="step-2">
+                        <h3>🛡️ Compliance & Security</h3>
+                        <br>
+
+                        <div class="form-group full-width">
+                            <label>Generated Pharmacy ID</label>
+                            <div class="id-preview" id="generated-id"
+                                style="border-color: #f59e0b; color: #d97706; background: #fffbeb;">PHAR-AUTO-GENERATED
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-password">Create Store Password</label>
+                                <div class="input-container">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                                </div>
+                                <div class="strength-meter">
+                                    <div class="strength-fill" style="background: #f59e0b;"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm Password</label>
+                                <div class="input-container">
+                                    <i class="fas fa-check-double"></i>
+                                    <input type="password" id="confirm-password" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn-secondary" onclick="nextStep(1)">Back</button>
+                            <button type="submit" class="btn-next" style="background: #f59e0b;">Finish
+                                Registration</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="switch-page"
+                    style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                    Already Member? <a href="index.html" style="color: #d97706;">Pharmacy Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../hospital/portal.js"></script>
+</body>
+
+</html>

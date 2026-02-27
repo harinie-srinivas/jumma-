@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varogra - Healthcare Ecosystem</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sign In Page -->
+        <div id="signin-page" class="auth-card animate-fade-in">
+            <div class="logo-section">
+                <img src="/logo.png" alt="Varogra Logo" id="app-logo">
+                <h1>Varogra</h1>
+                <p>Your Digital Healthcare Ecosystem</p>
+            </div>
+
+            <form id="signin-form">
+                <div class="form-group">
+                    <label for="signin-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signin-email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signin-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signin-password" placeholder="••••••••" required>
+                        <i class="fas fa-eye toggle-password" id="toggle-signin-password"></i>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember Me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+
+            <div class="social-divider">Or continue with</div>
+
+            <button class="btn-social" id="google-signin">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                Sign in with Google
+            </button>
+
+            <div class="switch-auth">
+                Don't have an account? <a href="#" id="go-to-signup">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signup-page" class="auth-card animate-fade-in hidden">
+            <div class="logo-section">
+                <img src="/logo.png" alt="Varogra Logo" class="app-logo-small">
+                <h2>Create Your Account</h2>
+            </div>
+
+            <form id="signup-form">
+                <div class="section-title">👤 Patient Details</div>
+
+                <div class="form-group">
+                    <label for="patient-name">Patient Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="patient-name" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Patient Registration Email</label>
+                    <button class="btn-social" id="google-signup" type="button"
+                        style="margin-top: 0.5rem; margin-bottom: 2rem;">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                        Sign up with Google
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-dob">Patient Date of Birth</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-birthday-cake"></i>
+                        <input type="date" id="patient-dob" required>
+                    </div>
+                </div>
+
+                <div class="section-title">👥 Nominee Details</div>
+
+                <div class="form-group">
+                    <label for="nominee-name">Nominee Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-friends"></i>
+                        <input type="text" id="nominee-name" placeholder="Jane Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nominee-phone">Nominee Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" id="nominee-phone" placeholder="+1 234 567 8901" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nominee-email">Nominee Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="nominee-email" placeholder="nominee@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="relationship">Relationship with Patient</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-heart"></i>
+                        <select id="relationship" required>
+                            <option value="">Select Relationship</option>
+                            <option value="parent">Parent</option>
+                            <option value="spouse">Spouse</option>
+                            <option value="sibling">Sibling</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nominee-address">Nominee Address (Optional)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="nominee-address" placeholder="123 Health St, Medical City">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <div class="switch-auth">
+                Already have an account? <a href="#" id="go-to-signin">Sign In</a>
+            </div>
+
+            <div class="legal-text">
+                By signing up, you agree to our <br><strong>Terms & Privacy Policy.</strong>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

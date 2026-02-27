@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vArogra Pharmacy Portal - Sign In</title>
+    <link rel="stylesheet" href="../hospital/portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --hospital-blue: #f59e0b;
+            /* Amber/Orange for Pharmacy */
+            --hospital-accent-blue: #d97706;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="portal-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <h1
+                    style="background: linear-gradient(135deg, #f59e0b, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    vArogra</h1>
+                <p>Pharmacy Portal Login</p>
+            </div>
+
+            <form id="pharmacy-signin">
+                <div class="form-group">
+                    <label for="pharmacy-id">Pharmacy Unique ID / Lic No.</label>
+                    <div class="input-container">
+                        <i class="fas fa-pills"></i>
+                        <input type="text" id="pharmacy-id" placeholder="PHAR-XXXX-XXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Pharmacy Identity</label>
+                    <button type="button" class="btn-google" id="google-pharmacy-signin"
+                        style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                        Sign in with Google (Pharmacy Account)
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="pharmacy-password">Password</label>
+                    <div class="input-container">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="pharmacy-password" placeholder="••••••••" required>
+                        <i class="fas fa-eye toggle-pass" id="toggle-password"></i>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="check-container">
+                        <input type="checkbox"> Remember Store
+                    </label>
+                    <a href="#" class="forgot-link" style="color: #d97706;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" style="background: #f59e0b;">Sign In to Pharmacy
+                    Dashboard</button>
+            </form>
+
+            <div class="switch-page">
+                Manage a Store? <a href="register.html" style="color: #d97706;">Register Your Pharmacy</a>
+            </div>
+
+            <div class="footer-security">
+                <i class="fas fa-shield-alt"></i>
+                Verified pharmaceutical network access
+            </div>
+        </div>
+    </div>
+    <script src="../hospital/portal.js"></script>
+</body>
+
+</html>
